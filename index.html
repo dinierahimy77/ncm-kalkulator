@@ -387,12 +387,14 @@ $("#c-ayat").addEventListener("input", () => { ayatDiubah = true; });
 $("#c-chat").onclick = () => {
   const tel = telWA($("#c-tel").value); if (!tel) { toast("Isi nombor telefon customer dulu."); return; }
   chatDibuka = tel;
-  window.open(`https://wa.me/${tel}?text=${encodeURIComponent($("#c-ayat").value)}`, "_blank");
+  const url = `https://wa.me/${tel}?text=${encodeURIComponent($("#c-ayat").value)}`;
+  if (window.NCMK && NCMK.buka) NCMK.buka(url); else window.open(url, "_blank");
 };
 $("#c-share").onclick = async () => {
   await lukis();
-  const f = new File([await blob()], namaFail(), { type: "image/jpeg" });
   const tel = telWA($("#c-tel").value);
+  if (window.NCMK && NCMK.kongsiAyat) { NCMK.kongsiAyat(apk(), namaFail(), chatDibuka && chatDibuka === tel ? "" : $("#c-ayat").value); return; }
+  const f = new File([await blob()], namaFail(), { type: "image/jpeg" });
   // kalau ayat dah dihantar lewat "Buka chat", share poster sahaja supaya ayat tak berulang
   const data = chatDibuka && chatDibuka === tel ? { files: [f] } : { files: [f], text: $("#c-ayat").value };
   if (navigator.canShare && navigator.canShare(data)) { try { await navigator.share(data); } catch (e) { /* dibatalkan */ } }
