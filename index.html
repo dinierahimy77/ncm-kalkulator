@@ -351,19 +351,25 @@ function bina() {
   const nama = $("#c-nama").value.trim(), model = m.model, akh = m.nota ? m.nota : "OTR";
   const p = Number($("#principal").value) || m.loan, k = Number($("#kadar").value) || m.kadar;
   const bl = bulanan(p, dep, k, m.tahun);
-  let t = `${s.p}${nama ? " " + nama : ""}, saya${sales ? " " + sales : ""} dari New Chen Motor Tebrau. Saya dapat nombor ${s.w} dari TikTok kami. `;
+  const N = "\n\n";
+  let t = `${s.p}${nama ? " " + nama : ""}, saya${sales ? " " + sales : ""} dari New Chen Motor Tebrau. Saya dapat nombor ${s.w} dari TikTok kami.` + N;
   if ($("#c-cash").checked) {
-    t += `${s.W} tengah cari motor ${model} kan, nak ambil cash, betul tak? Harga cash ${model} sekarang RM${num(m.harga)} ${akh}. `
+    t += `${s.W} tengah cari motor ${model} kan, nak ambil cash, betul tak?` + N
+       + `Harga cash ${model} sekarang RM${num(m.harga)} ${akh}.` + N
        + `Kalau ${s.w} nak loan pun boleh, ${m.deposit > 0 ? "deposit minimum RM" + num(m.deposit) : "tanpa deposit"}, bulanan lebih kurang RM${num(bulanan(p, m.deposit, k, m.tahun))} untuk ${m.tahun} tahun.`;
   } else if (rendah) {
-    t += `${s.W} tengah cari motor ${model} kan? Untuk ${model}, deposit minimum RM${num(m.deposit)} ya ${s.w}, deposit RM${num(minta)} tak boleh. `
+    t += `${s.W} tengah cari motor ${model} kan?` + N
+       + `Untuk ${model}, deposit minimum RM${num(m.deposit)} ya ${s.w}, deposit RM${num(minta)} tak boleh.` + N
        + `Dengan deposit RM${num(dep)}, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.`;
   } else if (minta === null) {
-    t += dep > 0 ? `${s.W} tengah cari motor ${model} kan? Deposit minimum RM${num(dep)}, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.` : `${s.W} tengah cari motor ${model} kan? Model ni boleh ambil tanpa deposit, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.`;
+    t += `${s.W} tengah cari motor ${model} kan?` + N
+       + (dep > 0 ? `Deposit minimum RM${num(dep)}, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.`
+                  : `Model ni boleh ambil tanpa deposit, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.`);
   } else {
-    t += `${s.W} tengah cari motor ${model} kan, deposit RM${num(dep)}, betul tak? Dengan deposit RM${num(dep)}, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.`;
+    t += `${s.W} tengah cari motor ${model} kan, deposit RM${num(dep)}, betul tak?` + N
+       + `Dengan deposit RM${num(dep)}, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.`;
   }
-  return t + " Saya attach sekali poster kiraan penuh.";
+  return t + N + "Saya attach sekali poster kiraan bulanan.";
 }
 function segar(tulisSemula = false) {
   const g = guna(); if (!g) return;
