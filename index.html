@@ -356,7 +356,7 @@ function bina() {
   if ($("#c-cash").checked) {
     t += `${s.W} tengah cari motor ${model} kan, nak ambil cash, betul tak?` + N
        + `Harga cash ${model} sekarang RM${num(m.harga)} ${akh}.` + N
-       + `Kalau ${s.w} nak loan pun boleh, ${m.deposit > 0 ? "deposit minimum RM" + num(m.deposit) : "tanpa deposit"}, bulanan lebih kurang RM${num(bulanan(p, m.deposit, k, m.tahun))} untuk ${m.tahun} tahun.`;
+       + `Kalau ${s.w} nak loan pun boleh, ${m.deposit > 0 ? "deposit minimum RM" + num(m.deposit) : "deposit RM0"}, bulanan lebih kurang RM${num(bulanan(p, m.deposit, k, m.tahun))} untuk ${m.tahun} tahun.`;
   } else if (rendah) {
     t += `${s.W} tengah cari motor ${model} kan?` + N
        + `Untuk ${model}, deposit minimum RM${num(m.deposit)} ya ${s.w}, deposit RM${num(minta)} tak boleh.` + N
@@ -364,7 +364,7 @@ function bina() {
   } else if (minta === null) {
     t += `${s.W} tengah cari motor ${model} kan?` + N
        + (dep > 0 ? `Deposit minimum RM${num(dep)}, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.`
-                  : `Model ni boleh ambil tanpa deposit, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.`);
+                  : `Deposit RM0, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.`);
   } else {
     t += `${s.W} tengah cari motor ${model} kan, deposit RM${num(dep)}, betul tak?` + N
        + `Dengan deposit RM${num(dep)}, bulanan lebih kurang RM${num(bl)} untuk ${m.tahun} tahun.`;
